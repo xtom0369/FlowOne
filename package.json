@@ -1,0 +1,46 @@
+{
+  "name": "flow-one",
+  "version": "0.0.1",
+  "description": "One-Task Flow Mode Desktop App for Windows & macOS — 单任务心流模式与桌面净空工具",
+  "main": "./out/main/index.js",
+  "author": "xtom0369",
+  "license": "MIT",
+  "homepage": "https://github.com/xtom0369/FlowOne",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xtom0369/FlowOne.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xtom0369/FlowOne/issues"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "icons": "node scripts/generate-icons.mjs",
+    "dist:win": "electron-vite build && electron-builder --win",
+    "dist:mac": "electron-vite build && electron-builder --mac",
+    "dist:dir": "electron-vite build && electron-builder --dir"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.0.0",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

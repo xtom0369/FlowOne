@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --apple-canvas: rgba(245, 245, 247, 0.95);
+  --apple-canvas-vibrant: rgba(245, 245, 247, 0.68);
+  --apple-sidebar: rgba(235, 235, 240, 0.78);
+  --apple-card: rgba(255, 255, 255, 0.86);
+  --apple-card-hover: rgba(255, 255, 255, 0.96);
+  --apple-subtle-fill: rgba(118, 118, 128, 0.11);
+  --apple-border: rgba(60, 60, 67, 0.11);
+  --apple-window-border: rgba(0, 0, 0, 0.11);
+  --apple-text-primary: #1d1d1f;
+  --apple-text-secondary: #6e6e73;
+  --apple-text-tertiary: #86868b;
+  --apple-blue: #007aff;
+  --apple-blue-hover: #0071eb;
+  --apple-green: #34c759;
+  --apple-orange: #ff9500;
+  --apple-red: #ff3b30;
+  --apple-capsule-bg: rgba(255, 255, 255, 0.88);
+  --apple-capsule-border: rgba(0, 0, 0, 0.09);
+  --apple-capsule-shadow: 0 10px 30px rgba(0, 0, 0, 0.13), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.dark {
+  --apple-canvas: rgba(28, 28, 30, 0.95);
+  --apple-canvas-vibrant: rgba(28, 28, 30, 0.68);
+  --apple-sidebar: rgba(38, 38, 41, 0.76);
+  --apple-card: rgba(44, 44, 46, 0.76);
+  --apple-card-hover: rgba(54, 54, 57, 0.84);
+  --apple-subtle-fill: rgba(118, 118, 128, 0.26);
+  --apple-border: rgba(255, 255, 255, 0.09);
+  --apple-window-border: rgba(255, 255, 255, 0.14);
+  --apple-text-primary: #f5f5f7;
+  --apple-text-secondary: #98989d;
+  --apple-text-tertiary: #636366;
+  --apple-blue: #0a84ff;
+  --apple-blue-hover: #2090ff;
+  --apple-green: #30d158;
+  --apple-orange: #ff9f0a;
+  --apple-red: #ff453a;
+  --apple-capsule-bg: rgba(34, 34, 37, 0.88);
+  --apple-capsule-border: rgba(255, 255, 255, 0.14);
+  --apple-capsule-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei UI', sans-serif;
+  letter-spacing: -0.011em;
+  color: var(--apple-text-primary);
+}
+
+@layer utilities {
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
+
+/* Subtle macOS-style overlay scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 134, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 134, 0.42);
+}
+
+@keyframes apple-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 0.35;
+  }
+}
+
+.animate-apple-pulse {
+  animation: apple-pulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes sheet-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-sheet-in {
+  animation: sheet-fade-in 240ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
